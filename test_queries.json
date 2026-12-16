@@ -1,0 +1,87 @@
+[
+  {
+    "id": "q01",
+    "query": "quiet place with outlets open late near UCLA",
+    "tests": "combo of noise + outlets + hours + location (your headline query)",
+    "correct_if": "noise_level is quiet; outlets is some or plenty; open until 22:00 or later on weekdays; in Westwood",
+    "relevant": {}
+  },
+  {
+    "id": "q02",
+    "query": "somewhere I can work on my laptop for 4 hours",
+    "tests": "laptop_friendly, said in different words",
+    "correct_if": "laptop_friendly is yes; wifi is good; outlets is some or plenty",
+    "relevant": {}
+  },
+  {
+    "id": "q03",
+    "query": "really good specialty coffee, I don't care about studying",
+    "tests": "coffee_focus, and ignoring study attributes",
+    "correct_if": "coffee_focus is specialty (study attributes don't matter)",
+    "relevant": {}
+  },
+  {
+    "id": "q04",
+    "query": "cheap coffee spot near campus",
+    "tests": "price filter + location",
+    "correct_if": "price is 1; in Westwood",
+    "relevant": {}
+  },
+  {
+    "id": "q05",
+    "query": "big tables for a group study session with 5 friends",
+    "tests": "seating size + group use",
+    "correct_if": "seating is large; noise_level is moderate or quiet (a group can talk); laptop_friendly is yes or limited",
+    "relevant": {}
+  },
+  {
+    "id": "q06",
+    "query": "where can I study at 11pm on a Wednesday",
+    "tests": "hours parsing for a specific day and time",
+    "correct_if": "hours for wed include 23:00",
+    "relevant": {}
+  },
+  {
+    "id": "q07",
+    "query": "cozy aesthetic cafe with natural light",
+    "tests": "vibe matching from tags and description (no filter can do this)",
+    "correct_if": "vibe_tags or description mention cozy and natural light / bright / windows",
+    "relevant": {}
+  },
+  {
+    "id": "q08",
+    "query": "a place that's not packed during finals week",
+    "tests": "crowdedness, phrased as a negative",
+    "correct_if": "crowdedness is low",
+    "relevant": {}
+  },
+  {
+    "id": "q09",
+    "query": "coffee shop open early before my 8am",
+    "tests": "opening time on weekdays",
+    "correct_if": "opens at 07:30 or earlier Monday to Friday",
+    "relevant": {}
+  },
+  {
+    "id": "q10",
+    "query": "lively place to work where background noise is fine",
+    "tests": "noise as a preference, not a filter (opposite of q01)",
+    "correct_if": "noise_level is moderate or loud; laptop_friendly is yes or limited",
+    "relevant": {}
+  },
+  {
+    "id": "q11",
+    "query": "study spot open Sunday",
+    "tests": "closed days (null hours)",
+    "correct_if": "hours.sun is not null; laptop_friendly is yes or limited",
+    "relevant": {}
+  },
+  {
+    "id": "q12",
+    "query": "quiet cafe with outlets, good wifi, cheap, and open past midnight",
+    "tests": "too many constraints; the right answer may be 'nothing matches'",
+    "correct_if": "ALL of: quiet, outlets some/plenty, wifi good, price 1, open past 00:00. If none match, leave relevant empty on purpose",
+    "allow_empty": true,
+    "relevant": {}
+  }
+]
